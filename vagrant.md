@@ -1,0 +1,11 @@
+# Vagrant Overview
+Vagrant is a DevOps tooling which is used to quickly reproduce an virtual environment.  The vagrant-controlled asset has a series of functionality 
+leveraged to fully initialize, setup, configure, maintain, and destroy virtual machines yet it does not handle simitaniously orchestration more than 10 assets very well.  
+
+In scenarios where more than 10 assets need to be created, setup, provisioned, & staged we can leverage terraform.
+
+## Vagrant setup
+Vagrant can be highly configured by using yaml. This toolkit requires the need for 2 yaml files:
+- aws.yaml: this contains your aws credentials.
+- all.yaml: this is a large yaml file for many instances (windows, linux, containers)
+- *.yaml: this represents a custom created yaml file for the use-case you are working on.
