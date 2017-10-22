@@ -9,3 +9,8 @@ Vagrant can be highly configured by using yaml. This toolkit requires the need f
 - aws.yaml: this contains your aws credentials.
 - all.yaml: this is a large yaml file for many instances (windows, linux, containers)
 - *.yaml: this represents a custom created yaml file for the use-case you are working on.
+
+Once you modify the aws.yaml file you can remove it from git tracking by: 
+`git update-index --assume-unchanged <file>` 
+to start tracking changes again:
+`git update-index --no-assume-unchanged <file>`

@@ -28,4 +28,4 @@ pip install awscli
 ### Setup your aws credentials:
 aws configure  - this will prompt you to enter your access-key, secret-access-key, and region.  If you have multiple AWS accounts you can setup another profile w/ the --profile flag: ` aws configure --profile fortifydata `
 
-Then commands like: `aws ec2 describe-instances --profile fortifydata`
+Then commands with the profile flag: `aws ec2 describe-instances --profile client_profile` will allow you to query a specific AWS environment
