@@ -10,7 +10,7 @@ This often means failures require deeper inspection and analysis throughout the 
 
 # Setup - variables.tf
 The variables manifest is a template with `xxxx` values in places where specific data is needed. A few of the values that require updating to use
-the terraform manifests in this repo are:
+the terraform manifests can also be created dynamically.  For the purposes of this wiki, I will outline how to update them via hard-coding:
 
 * access key
 * secret key
@@ -20,5 +20,37 @@ the terraform manifests in this repo are:
 * security group id (secgroup_id)
 
 
+## Prevent Committing Private data
+Once you have updated the manifest with the appropriate information you can setup git to ignore the recent changes in these files to prevent accidental commit of data:
+
+`git update-index --assume-unchanged <file>` 
+to start tracking changes again:
+`git update-index --no-assume-unchanged <file>`
+
+
+## Variable manifest template
+```
+# ------------------------------------------
+# Credentials via API Keys
+# ------------------------------------------
+variable access_key {
+  description = "The API Access key to AWS"
+  default="AKIAJI6XU2RXEEDADNLQ"
+}
+
+variable secret_key {
+  description = "The API Secret key to AWS"
+  default="B2+pmCjDxcNa7rShjrbV1jPeDry4bD6YBbU1IE8s"
+}
+
+
+provider "aws" {
+  access_key = "${var.access_key}"
+  secret_key = "${var.secret_key}"
+  region = "us-east-2"
+}
+```
+
+
 # After configuring
-Once configured you are able to leverage terraform to create, setup, & destroy various AWS services.
+Once you update the variables manifests you are able to leverage terraform to create, setup, & destroy various AWS services.
