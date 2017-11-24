@@ -35,12 +35,12 @@ to start tracking changes again:
 # ------------------------------------------
 variable access_key {
   description = "The API Access key to AWS"
-  default="AKIAJI6XU2RXEEDADNLQ"
+  default="xxxxxxxxx"
 }
 
 variable secret_key {
   description = "The API Secret key to AWS"
-  default="B2+pmCjDxcNa7rShjrbV1jPeDry4bD6YBbU1IE8s"
+  default="xxxxxxxxxxxx"
 }
 
 
