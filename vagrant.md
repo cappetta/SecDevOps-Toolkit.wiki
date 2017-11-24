@@ -6,9 +6,10 @@ In scenarios where more than 10 assets need to be created, setup, provisioned, &
 
 ## Vagrant setup
 Vagrant can be highly configured by using yaml. This toolkit requires the need for 2 yaml files:
-- aws.yaml: this contains your aws credentials.
-- all.yaml: this is a large yaml file for many instances (windows, linux, containers)
-- *.yaml: this represents a custom created yaml file for the use-case you are working on.
+
+    - aws.yaml: this contains your aws credentials.
+    - all.yaml: this is a large yaml file for many instances (windows, linux, containers)
+    - *.yaml: this represents a custom created yaml file for the use-case you are working on.
 
 ## Prevent Committing Private data
 Once you modify the aws.yaml file you can remove it from git tracking by: 
@@ -17,10 +18,12 @@ to start tracking changes again:
 `git update-index --no-assume-unchanged <file>`
 
 ## YAML Variables to modify:
+```yaml
   ami_id: ami-xxxxxx 
   user:   <name of ami default user>
   region:     'us-xxx-1'
   subnet_id:   'subnet-xxxxxx'
   secgroup_name: 'sg-xxxxxx'
   aws_keypair_name: "xxxxxx"
+```
 
